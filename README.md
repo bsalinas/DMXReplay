@@ -69,3 +69,27 @@ Example test sequences are provided in
 [`examples/dmx-test-sequences/`](examples/dmx-test-sequences/). Each file has
 31 frames: its numbered channel rises from 0 to 30 while all other channels
 remain at 0. Copy the desired `.bin` files to the card's root directory.
+
+## Capturing Sequences
+The `capture_from_artnet.py` script listens for DMX data via Artnet on your local computer.
+You can connect [QLC+](https://qlcplus.org/) to gather DMX commands for a show you created
+
+### Assigning Button Numbers
+We are using DMX channel 512 to indicate whether a sequence should be saved.
+If the value is on channel 512 is 1-9 then it will save that sequence to the corresponding file.
+It will start the file when it sees the first value and then stop it when channel 512
+changes to a different value (a different button or 0 for no button).
+
+### QLC+ Configuration
+The QXF Fixture file included here brings in this button number functionality. To use this
+python script, set an ARTNET output to your universe with address 127.0.0.1.
+Then, under the configuration for the Artnet connection, set the `Transmission Mode` to `Full`.
+This will cause it to transmit all of the frames and not just the frames that change.
+
+### Usage
+Play back your sequence (I use the Show Manager to combine the different effects I want
+with the `Sequence Selector Fixture`) while running the Python script.
+
+The Python script will create files b_001.bin, b_002.bin, etc for each of the sequences it sees.
+Copy these to the SD card, insert the SD card into the Arduino and restart the Arduino.
+Now your sequences should run when you press the corresponding button. 

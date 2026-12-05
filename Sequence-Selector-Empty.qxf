@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>Q Light Controller Plus</Name>
+  <Version>5.3.1</Version>
+  <Author>Ben Salinas</Author>
+ </Creator>
+ <Manufacturer>Sequence Selector</Manufacturer>
+ <Model>Empty</Model>
+ <Type>Effect</Type>
+ <Channel Name="Mapped Button">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="0">Off</Capability>
+  <Capability Min="1" Max="1">Button 1</Capability>
+  <Capability Min="2" Max="2">Button 2</Capability>
+  <Capability Min="3" Max="3">Button 3</Capability>
+  <Capability Min="4" Max="4">Button 4</Capability>
+  <Capability Min="5" Max="5">Button 5</Capability>
+  <Capability Min="6" Max="6">Button 6</Capability>
+  <Capability Min="7" Max="7">Button 7</Capability>
+  <Capability Min="8" Max="8">Button 8</Capability>
+  <Capability Min="9" Max="9">Button 9</Capability>
+ </Channel>
+ <Mode Name="Control">
+  <Channel Number="0">Mapped Button</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="" Lumens="17" ColourTemperature="0"/>
+  <Dimensions Weight="0.02" Width="0" Height="0" Depth="0"/>
+  <Lens Name="Other" DegreesMin="0" DegreesMax="1"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical PowerConsumption="0" DmxConnector="Other"/>
+ </Physical>
+</FixtureDefinition>
